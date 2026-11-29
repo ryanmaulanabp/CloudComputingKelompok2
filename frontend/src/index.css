@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --lab-paper: #f4f1ea;
+  --lab-concrete: #ece8de;
+  --lab-ink: #111111;
+  --lab-orange: #ff5500;
+  --lab-yellow: #ffe600;
+  --lab-mint: #b8ff65;
+  --lab-red: #ff2e00;
+  --lab-cobalt: #0047ff;
+  color-scheme: light;
+  scrollbar-color: #111111 #ece8de;
+  scrollbar-width: thin;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--lab-paper);
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--lab-ink);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Neo-Brutalist Core Surfaces & Mechanical Switches */
+.brutal-card {
+  border: 2px solid #111111;
+  background-color: #ffffff;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.brutal-card-lg,
+.brutal-modal {
+  border: 3px solid #111111;
+  background-color: #ffffff;
+  box-shadow: 8px 8px 0 #111111;
+}
+
+.brutal-panel {
+  border: 3px solid #111111;
+  background-color: #ffffff;
+  box-shadow: 6px 6px 0 #111111;
+}
+
+.brutal-btn {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 90ms ease;
+}
+
+.brutal-btn:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.brutal-btn:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #111111;
+}
+
+.brutal-btn-sm {
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 90ms ease;
+}
+
+.brutal-btn-sm:hover:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #111111;
+}
+
+.brutal-btn-sm:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #111111;
+}
+
+.brutal-input {
+  border: 2px solid #111111;
+  background-color: #ffffff;
+  color: #111111;
+  border-radius: 0px;
+}
+
+.brutal-input:focus {
+  outline: none;
+  background-color: #fffdf5;
+  box-shadow: 3px 3px 0 #0047ff;
+}
+
+.brutal-input:user-invalid {
+  border-color: #ff2e00;
+  background-color: #fff4f2;
+}
+
+.brutal-hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #111111,
+    #111111 6px,
+    #ffe600 6px,
+    #ffe600 12px
+  );
+}
+
+:focus-visible {
+  outline: 3px solid #0047ff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brutal-btn,
+  .brutal-btn-sm {
+    transition: none;
+  }
+  .brutal-btn:hover:not(:disabled),
+  .brutal-btn:active:not(:disabled),
+  .brutal-btn-sm:hover:not(:disabled),
+  .brutal-btn-sm:active:not(:disabled) {
+    transform: none;
+  }
+}

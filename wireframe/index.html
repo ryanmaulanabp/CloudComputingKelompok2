@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LabGear — Low-Fidelity Frontend Wireframe</title>
+    <style>
+      :root {
+        --bg: #eef0f3;
+        --paper: #ffffff;
+        --ink: #1f2328;
+        --muted: #6b7280;
+        --line: #2f3540;
+        --soft: #f3f4f6;
+        --soft-2: #e5e7eb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.4;
+      }
+
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      /* Top Toolbar (Hidden when printing) */
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 24px;
+        background: #1f2328;
+        color: #ffffff;
+        border-bottom: 2px solid #000;
+      }
+
+      .toolbar h1 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tool-btn {
+        cursor: pointer;
+        border: 1.5px solid #9ca3af;
+        background: #2d333b;
+        color: #ffffff;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 4px;
+      }
+
+      .tool-btn.active {
+        background: #ffffff;
+        color: #1f2328;
+        border-color: #ffffff;
+      }
+
+      .page-wrap {
+        max-width: 1120px;
+        margin: 24px auto 48px;
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      /* Wireframe Frame Wrapper */
+      .wf-section {
+        background: var(--paper);
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .wf-section.hidden {
+        display: none;
+      }
+
+      .wf-caption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 16px;
+        background: var(--soft-2);
+        border-bottom: 2px solid var(--line);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .wf-caption span.tag {
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        border: 1.5px solid var(--line);
+        background: #ffffff;
+        padding: 2px 8px;
+        border-radius: 3px;
+      }
+
+      .wf-canvas {
+        padding: 18px;
+        background: #ffffff;
+      }
+
+      /* Generic Wireframe Primitives */
+      .wf-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border: 1.5px solid var(--line);
+        background: var(--soft);
+        margin-bottom: 12px;
+      }
+
+      .wf-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .wf-x-box {
+        width: 28px;
+        height: 28px;
+        border: 1.5px solid var(--line);
+        background: #ffffff;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .wf-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1.5px dashed #9ca3af;
+      }
+
+      .wf-tab {
+        border: 1.5px solid var(--line);
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #ffffff;
+      }
+
+      .wf-tab.active {
+        background: var(--ink);
+        color: #ffffff;
+      }
+
+      .wf-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .wf-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .wf-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .wf-box {
+        border: 1.5px solid var(--line);
+        padding: 10px 12px;
+        background: #ffffff;
+      }
+
+      .wf-kpi-num {
+        font-family: ui-monospace, monospace;
+        font-size: 22px;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+
+      .wf-muted {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .wf-filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .wf-input {
+        border: 1.5px solid var(--line);
+        background: #ffffff;
+        padding: 6px 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .wf-input.grow {
+        flex: 1;
+        min-width: 180px;
+      }
+
+      .wf-btn {
+        display: inline-block;
+        border: 1.5px solid var(--line);
+        background: var(--soft-2);
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .wf-btn.primary {
+        background: var(--ink);
+        color: #ffffff;
+      }
+
+      .wf-card {
+        border: 1.5px solid var(--line);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #ffffff;
+      }
+
+      .wf-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px dashed #9ca3af;
+        padding-bottom: 6px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .wf-pill {
+        border: 1.5px solid var(--line);
+        padding: 1px 6px;
+        font-size: 10px;
+        font-weight: 700;
+        background: var(--soft);
+      }
+
+      .wf-progress {
+        height: 10px;
+        border: 1.5px solid var(--line);
+        background: var(--soft);
+        display: flex;
+      }
+
+      .wf-progress-fill {
+        background: #6b7280;
+        height: 100%;
+      }
+
+      .wf-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      .wf-table th,
+      .wf-table td {
+        border: 1.5px solid var(--line);
+        padding: 7px 10px;
+        text-align: left;
+      }
+
+      .wf-table th {
+        background: var(--soft-2);
+        font-size: 11px;
+        text-transform: uppercase;
+      }
+
+      .wf-modal-backdrop {
+        border: 1.5px dashed #6b7280;
+        background: #f9fafb;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .wf-modal {
+        width: 100%;
+        max-width: 480px;
+        border: 2px solid var(--line);
+        background: #ffffff;
+      }
+
+      .wf-modal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px;
+        background: var(--soft-2);
+        border-bottom: 1.5px solid var(--line);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .wf-modal-body {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .wf-field label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .wf-modal-foot {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed #9ca3af;
+      }
+
+      @media (max-width: 760px) {
+        .wf-grid-4,
+        .wf-grid-3,
+        .wf-grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        .toolbar {
+          display: none;
+        }
+        .page-wrap {
+          margin: 0;
+          max-width: 100%;
+        }
+        .wf-section {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <h1>LabGear — Low-Fidelity Frontend Wireframes (Tugas)</h1>
+      <div class="toolbar-actions">
+        <button class="tool-btn active" data-filter="ALL" onclick="filterView('ALL', this)">Semua Layar (6)</button>
+        <button class="tool-btn" data-filter="wf-1" onclick="filterView('wf-1', this)">1. Dashboard</button>
+        <button class="tool-btn" data-filter="wf-2" onclick="filterView('wf-2', this)">2. Borrow Modal</button>
+        <button class="tool-btn" data-filter="wf-3" onclick="filterView('wf-3', this)">3. Loans</button>
+        <button class="tool-btn" data-filter="wf-4" onclick="filterView('wf-4', this)">4. Equipments</button>
+        <button class="tool-btn" data-filter="wf-5" onclick="filterView('wf-5', this)">5. Users / Register</button>
+        <button class="tool-btn" data-filter="wf-6" onclick="filterView('wf-6', this)">6. Login / Switcher</button>
+        <button class="tool-btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <main class="page-wrap">
+      <!-- WF-01: DASHBOARD & KATALOG ALAT -->
+      <section id="wf-1" class="wf-section">
+        <div class="wf-caption">
+          <span>WF-01 // Dashboard &amp; Katalog Alat (Halaman Utama)</span>
+          <span class="tag">ROUTE: /</span>
+        </div>
+        <div class="wf-canvas">
+          <div class="wf-header">
+            <div class="wf-brand">
+              <div class="wf-x-box">LOGO</div>
+              <span>LabGear — Inventaris Alat Lab IoT</span>
+            </div>
+            <div class="wf-btn">Active User: Raka [Mahasiswa] v</div>
+          </div>
+
+          <div class="wf-nav">
+            <span class="wf-tab active">[1] Katalog &amp; Dashboard</span>
+            <span class="wf-tab">[2] Transaksi Peminjaman</span>
+            <span class="wf-tab">[3] Kelola Alat (Asisten)</span>
+            <span class="wf-tab">[4] Kelola Users (Asisten)</span>
+          </div>
+
+          <div class="wf-grid-4">
+            <div class="wf-box">
+              <div class="wf-muted">Jenis Alat Lab</div>
+              <div class="wf-kpi-num">07</div>
+            </div>
+            <div class="wf-box">
+              <div class="wf-muted">Unit Tersedia</div>
+              <div class="wf-kpi-num">63 / 66</div>
+            </div>
+            <div class="wf-box">
+              <div class="wf-muted">Pinjaman Aktif</div>
+              <div class="wf-kpi-num">02</div>
+            </div>
+            <div class="wf-box">
+              <div class="wf-muted">Total Pengguna</div>
+              <div class="wf-kpi-num">03</div>
+            </div>
+          </div>
+
+          <div class="wf-filter-bar">
+            <div class="wf-input grow">[ Search nama / kode alat... ]</div>
+            <div class="wf-input">[ Kategori: Semua v ]</div>
+            <div class="wf-input">[x] Hanya Tersedia</div>
+          </div>
+
+          <div class="wf-grid-3">
+            <div class="wf-card">
+              <div class="wf-card-top">
+                <span class="mono">EQ-ESP32</span>
+                <span class="wf-pill">TERSEDIA</span>
+              </div>
+              <strong>ESP32 DevKit V1 (WiFi + BLE)</strong>
+              <span class="wf-muted">Microcontroller • Rak A1</span>
+              <div class="wf-muted">Stok Tersedia: 8 / 10</div>
+              <div class="wf-progress"><div class="wf-progress-fill" style="width: 80%"></div></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px">
+                <span class="wf-pill">Baik</span>
+                <span class="wf-btn primary">Pinjam Alat</span>
+              </div>
+            </div>
+
+            <div class="wf-card">
+              <div class="wf-card-top">
+                <span class="mono">EQ-RPI4</span>
+                <span class="wf-pill">MENIPIS</span>
+              </div>
+              <strong>Raspberry Pi 4 Model B</strong>
+              <span class="wf-muted">Single-Board Computer • Rak A2</span>
+              <div class="wf-muted">Stok Tersedia: 3 / 4</div>
+              <div class="wf-progress"><div class="wf-progress-fill" style="width: 75%"></div></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px">
+                <span class="wf-pill">Baik</span>
+                <span class="wf-btn primary">Pinjam Alat</span>
+              </div>
+            </div>
+
+            <div class="wf-card">
+              <div class="wf-card-top">
+                <span class="mono">EQ-UT33D</span>
+                <span class="wf-pill">HABIS</span>
+              </div>
+              <strong>Digital Multimeter UT33D+</strong>
+              <span class="wf-muted">Alat Ukur • Rak C1</span>
+              <div class="wf-muted">Stok Tersedia: 0 / 5</div>
+              <div class="wf-progress"><div class="wf-progress-fill" style="width: 0%"></div></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px">
+                <span class="wf-pill">Baik</span>
+                <span class="wf-btn">Stok Habis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WF-02: BORROW MODAL -->
+      <section id="wf-2" class="wf-section">
+        <div class="wf-caption">
+          <span>WF-02 // Modal Ajukan Peminjaman Alat (Create Loan + Auto Stock Deduction)</span>
+          <span class="tag">MODAL: BorrowModal</span>
+        </div>
+        <div class="wf-canvas">
+          <div class="wf-modal-backdrop">
+            <div class="wf-modal">
+              <div class="wf-modal-head">
+                <span>Ajukan Peminjaman Alat</span>
+                <span class="wf-btn">X</span>
+              </div>
+              <div class="wf-modal-body">
+                <div class="wf-box" style="background: var(--soft)">
+                  <strong>ESP32 DevKit V1</strong> — <span class="mono">EQ-ESP32</span>
+                  <div class="wf-muted">Stok tersedia saat ini: 8 unit</div>
+                </div>
+                <div class="wf-field">
+                  <label>Peminjam (Entitas Users)</label>
+                  <div class="wf-input">Raka Pratama (1301220001) [v]</div>
+                </div>
+                <div class="wf-grid-2">
+                  <div class="wf-field">
+                    <label>Jumlah Pinjam</label>
+                    <div class="wf-input mono">[ 2 ]</div>
+                  </div>
+                  <div class="wf-field">
+                    <label>Tanggal Rencana Kembali</label>
+                    <div class="wf-input mono">[ 2026-11-28 ]</div>
+                  </div>
+                </div>
+                <div class="wf-field">
+                  <label>Keperluan Praktikum</label>
+                  <div class="wf-input">[ Praktikum Modul 4 - Sensor &amp; MQTT ]</div>
+                </div>
+                <div class="wf-field">
+                  <label>Catatan (Opsional)</label>
+                  <div class="wf-input">[ Termasuk kabel USB ]</div>
+                </div>
+                <div class="wf-modal-foot">
+                  <span class="wf-btn">Batal</span>
+                  <span class="wf-btn primary">Konfirmasi Pinjam</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WF-03: TRANSAKSI PEMINJAMAN (LOANS) -->
+      <section id="wf-3" class="wf-section">
+        <div class="wf-caption">
+          <span>WF-03 // Transaksi Peminjaman &amp; Pengembalian (Loans CRUD + Return)</span>
+          <span class="tag">ROUTE: /loans</span>
+        </div>
+        <div class="wf-canvas">
+          <div class="wf-header">
+            <strong>Daftar Transaksi Peminjaman (Loans)</strong>
+            <span class="wf-btn primary">+ Ajukan Peminjaman</span>
+          </div>
+
+          <div class="wf-filter-bar">
+            <span class="wf-tab active">Semua (3)</span>
+            <span class="wf-tab">Dipinjam (2)</span>
+            <span class="wf-tab">Dikembalikan (1)</span>
+            <div class="wf-input grow">[ Search kode pinjam / nama peminjam / alat... ]</div>
+          </div>
+
+          <table class="wf-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Peminjam</th>
+                <th>Perangkat</th>
+                <th>Qty</th>
+                <th>Tenggat</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">LN-2026-001</td>
+                <td>Raka Pratama<br /><span class="wf-muted">1301220001</span></td>
+                <td>ESP32 DevKit V1<br /><span class="wf-muted">EQ-ESP32</span></td>
+                <td class="mono">2</td>
+                <td class="mono">2026-11-19</td>
+                <td><span class="wf-pill">BORROWED</span></td>
+                <td>
+                  <span class="wf-btn primary">Kembalikan</span>
+                  <span class="wf-btn">Edit</span>
+                  <span class="wf-btn">Hapus</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono">LN-2026-003</td>
+                <td>Raka Pratama<br /><span class="wf-muted">1301220001</span></td>
+                <td>Multimeter UT33D+<br /><span class="wf-muted">EQ-UT33D</span></td>
+                <td class="mono">1</td>
+                <td class="mono">2026-11-10</td>
+                <td><span class="wf-pill">RETURNED</span></td>
+                <td>
+                  <span class="wf-btn">Edit</span>
+                  <span class="wf-btn">Hapus</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- WF-04: KELOLA INVENTARIS ALAT -->
+      <section id="wf-4" class="wf-section">
+        <div class="wf-caption">
+          <span>WF-04 // Kelola Inventaris Alat (Equipments CRUD — Asisten Lab)</span>
+          <span class="tag">ROUTE: /equipments</span>
+        </div>
+        <div class="wf-canvas">
+          <div class="wf-header">
+            <strong>Manajemen Inventaris Alat (Equipments)</strong>
+            <span class="wf-btn primary">+ Tambah Alat Baru</span>
+          </div>
+
+          <div class="wf-filter-bar">
+            <div class="wf-input grow">[ Search kode / nama alat... ]</div>
+            <div class="wf-input">[ Kondisi: Semua v ]</div>
+          </div>
+
+          <table class="wf-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Nama Alat</th>
+                <th>Kategori</th>
+                <th>Lokasi</th>
+                <th>Stok (Tersedia/Total)</th>
+                <th>Kondisi</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">EQ-ESP32</td>
+                <td>ESP32 DevKit V1</td>
+                <td>Microcontroller</td>
+                <td>Rak A1</td>
+                <td class="mono">8 / 10</td>
+                <td><span class="wf-pill">Baik</span></td>
+                <td><span class="wf-btn">Edit</span> <span class="wf-btn">Hapus</span></td>
+              </tr>
+              <tr>
+                <td class="mono">EQ-HCSR04</td>
+                <td>Sensor Ultrasonik HC-SR04</td>
+                <td>Sensor</td>
+                <td>Rak B1</td>
+                <td class="mono">15 / 15</td>
+                <td><span class="wf-pill">Baik</span></td>
+                <td><span class="wf-btn">Edit</span> <span class="wf-btn">Hapus</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- WF-05: KELOLA PENGGUNA / REGISTER -->
+      <section id="wf-5" class="wf-section">
+        <div class="wf-caption">
+          <span>WF-05 // Kelola Pengguna &amp; Register Akun Baru (Users CRUD)</span>
+          <span class="tag">ROUTE: /users</span>
+        </div>
+        <div class="wf-canvas">
+          <div class="wf-grid-2">
+            <div>
+              <div class="wf-header">
+                <strong>Daftar Pengguna (Users)</strong>
+                <span class="wf-btn primary">+ Tambah</span>
+              </div>
+              <table class="wf-table">
+                <thead>
+                  <tr>
+                    <th>NIM/NIP</th>
+                    <th>Nama</th>
+                    <th>Role</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">1301220001</td>
+                    <td>Raka Pratama</td>
+                    <td><span class="wf-pill">Mahasiswa</span></td>
+                    <td><span class="wf-btn">Edit</span> <span class="wf-btn">Hapus</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono">2100010012</td>
+                    <td>Nadya Kusuma</td>
+                    <td><span class="wf-pill">Asisten</span></td>
+                    <td><span class="wf-btn">Edit</span> <span class="wf-btn">Hapus</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="wf-modal" style="max-width: 100%">
+              <div class="wf-modal-head">
+                <span>Form Register / Tambah Pengguna</span>
+                <span class="wf-muted">POST /api/users</span>
+              </div>
+              <div class="wf-modal-body">
+                <div class="wf-grid-2">
+                  <div class="wf-field">
+                    <label>NIM / NIP</label>
+                    <div class="wf-input">[ 1301220099 ]</div>
+                  </div>
+                  <div class="wf-field">
+                    <label>Role</label>
+                    <div class="wf-input">[ Mahasiswa v ]</div>
+                  </div>
+                </div>
+                <div class="wf-field">
+                  <label>Nama Lengkap</label>
+                  <div class="wf-input">[ Nama Mahasiswa / Asisten ]</div>
+                </div>
+                <div class="wf-field">
+                  <label>Email Kampus</label>
+                  <div class="wf-input">[ nama@student.telkomuniversity.ac.id ]</div>
+                </div>
+                <div class="wf-field">
+                  <label>Program Studi / Lab</label>
+                  <div class="wf-input">[ S1 Informatika ]</div>
+                </div>
+                <div class="wf-modal-foot">
+                  <span class="wf-btn">Reset</span>
+                  <span class="wf-btn primary">Simpan / Register</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WF-06: LOGIN / ROLE SWITCHER -->
+      <section id="wf-6" class="wf-section">
+        <div class="wf-caption">
+          <span>WF-06 // Login Ringan &amp; Role Switcher (Pilih Akun Mahasiswa / Asisten Lab)</span>
+          <span class="tag">MODAL: RoleSwitcherModal</span>
+        </div>
+        <div class="wf-canvas">
+          <div class="wf-modal-backdrop">
+            <div class="wf-modal">
+              <div class="wf-modal-head">
+                <span>Login / Ganti Peran Pengguna</span>
+                <span class="wf-btn">X</span>
+              </div>
+              <div class="wf-modal-body">
+                <div class="wf-filter-bar" style="margin-bottom: 0">
+                  <div class="wf-input grow mono">[ Input NIM / NIP: 1301220001 ]</div>
+                  <span class="wf-btn primary">Masuk</span>
+                </div>
+                <div class="wf-muted" style="text-align: center">— atau pilih langsung dari daftar akun —</div>
+                <div class="wf-box" style="display: flex; justify-content: space-between; align-items: center; background: var(--soft)">
+                  <div>
+                    <strong>(*) Raka Pratama</strong> <span class="wf-pill">Mahasiswa</span>
+                    <div class="wf-muted mono">1301220001 • S1 Informatika</div>
+                  </div>
+                  <span class="wf-pill">AKTIF</span>
+                </div>
+                <div class="wf-box" style="display: flex; justify-content: space-between; align-items: center">
+                  <div>
+                    <strong>( ) Nadya Kusuma</strong> <span class="wf-pill">Asisten Lab</span>
+                    <div class="wf-muted mono">2100010012 • Lab Embedded &amp; IoT</div>
+                  </div>
+                  <span class="wf-btn">Pilih</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function filterView(targetId, btn) {
+        document.querySelectorAll(".tool-btn[data-filter]").forEach((el) => {
+          el.classList.remove("active");
+        });
+        btn.classList.add("active");
+        document.querySelectorAll(".wf-section").forEach((sec) => {
+          if (targetId === "ALL" || sec.id === targetId) {
+            sec.classList.remove("hidden");
+          } else {
+            sec.classList.add("hidden");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

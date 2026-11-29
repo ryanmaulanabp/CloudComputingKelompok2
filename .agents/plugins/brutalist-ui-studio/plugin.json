@@ -1,0 +1,15 @@
+{
+  "name": "brutalist-ui-studio",
+  "displayName": "Brutalist UI Studio",
+  "version": "1.0.0",
+  "description": "Workspace plugin bundling Neo-Brutalism Industrial Lab UI craftsmanship skills and anti-AI-slop design rules for React + Tailwind CSS interfaces.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "LabGear Studio"
+  },
+  "suggestedPrompts": [
+    "Audit this React UI against the Neo-Brutalist anti-AI-slop checklist",
+    "Redesign a CRUD table or form modal using High-Voltage Lab Brutalism tokens",
+    "Replace generic rounded cards and soft shadows with exposed-grid hardware spec sheets"
+  ]
+}

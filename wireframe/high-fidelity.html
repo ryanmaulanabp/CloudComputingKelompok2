@@ -1,0 +1,1443 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LabGear — High-Level Fidelity Wireframe (Tugas 11)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --lab-paper: #f4f1ea;
+        --lab-surface: #ffffff;
+        --lab-soft: #faf8f3;
+        --lab-ink: #111111;
+        --lab-muted: #4b4b4b;
+        --lab-orange: #ff5500;
+        --lab-yellow: #ffe600;
+        --lab-mint: #b8ff65;
+        --lab-red: #ff2e00;
+        --lab-cobalt: #0047ff;
+        --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        border-radius: 0px;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background-color: var(--lab-paper);
+        background-image:
+          linear-gradient(to right, rgba(17, 17, 17, 0.055) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(17, 17, 17, 0.055) 1px, transparent 1px);
+        background-size: 28px 28px;
+        color: var(--lab-ink);
+        line-height: 1.45;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Sticky Switcher Toolbar */
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 24px;
+        background: var(--lab-ink);
+        color: #ffffff;
+        border-bottom: 3px solid var(--lab-ink);
+      }
+
+      .toolbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .toolbar-badge {
+        background: var(--lab-yellow);
+        color: var(--lab-ink);
+        padding: 3px 8px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .toolbar h1 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tool-btn {
+        cursor: pointer;
+        border: 2px solid #ffffff;
+        background: #222222;
+        color: #ffffff;
+        padding: 6px 12px;
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        box-shadow: 2px 2px 0 #000000;
+        transition: transform 90ms ease, box-shadow 90ms ease, background-color 90ms ease;
+      }
+
+      .tool-btn:hover {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0 #000000;
+      }
+
+      .tool-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0 0 0 #000000;
+      }
+
+      .tool-btn.active {
+        background: var(--lab-yellow);
+        color: var(--lab-ink);
+        border-color: var(--lab-yellow);
+      }
+
+      .tool-btn.print-btn {
+        background: var(--lab-orange);
+        color: var(--lab-ink);
+        border-color: var(--lab-orange);
+      }
+
+      /* Main Wrapper */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+
+      /* Design System Reference Strip */
+      .spec-strip {
+        border: 3px solid var(--lab-ink);
+        background: var(--lab-surface);
+        box-shadow: 6px 6px 0 var(--lab-ink);
+        padding: 18px 20px;
+        margin-bottom: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .spec-title {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 6px;
+      }
+
+      .swatches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .swatch {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 2px solid var(--lab-ink);
+        padding: 4px 8px;
+        background: var(--lab-soft);
+        font-size: 11px;
+        font-family: var(--font-mono);
+        font-weight: 700;
+      }
+
+      .swatch-box {
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--lab-ink);
+        display: inline-block;
+      }
+
+      /* Screen Section */
+      .screen-section {
+        margin-bottom: 42px;
+      }
+
+      .screen-section.hidden {
+        display: none;
+      }
+
+      .screen-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .screen-tag {
+        display: inline-block;
+        background: var(--lab-ink);
+        color: var(--lab-yellow);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 800;
+        padding: 4px 10px;
+        letter-spacing: 0.05em;
+        margin-right: 8px;
+      }
+
+      .screen-heading {
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        margin: 0;
+        display: inline;
+      }
+
+      .screen-note {
+        font-size: 12px;
+        font-family: var(--font-mono);
+        color: var(--lab-cobalt);
+        font-weight: 700;
+      }
+
+      /* Brutalist Frame */
+      .wire-frame {
+        border: 3px solid var(--lab-ink);
+        background: var(--lab-paper);
+        box-shadow: 8px 8px 0 var(--lab-ink);
+        overflow: hidden;
+      }
+
+      /* Masthead & Tabs */
+      .masthead {
+        background: var(--lab-surface);
+        border-bottom: 3px solid var(--lab-ink);
+        padding: 14px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-mark {
+        background: var(--lab-orange);
+        border: 2px solid var(--lab-ink);
+        box-shadow: 3px 3px 0 var(--lab-ink);
+        padding: 5px 10px;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .brand-sub {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .user-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 2px solid var(--lab-ink);
+        background: var(--lab-soft);
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        box-shadow: 3px 3px 0 var(--lab-ink);
+      }
+
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: var(--lab-mint);
+        border: 1.5px solid var(--lab-ink);
+        display: inline-block;
+      }
+
+      .tab-strip {
+        display: flex;
+        flex-wrap: wrap;
+        background: var(--lab-surface);
+        border-bottom: 3px solid var(--lab-ink);
+        padding: 0 20px;
+        gap: 8px;
+      }
+
+      .tab-item {
+        border: 2px solid var(--lab-ink);
+        border-bottom: none;
+        background: var(--lab-soft);
+        padding: 9px 16px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-top: 8px;
+      }
+
+      .tab-item.active {
+        background: var(--lab-yellow);
+        box-shadow: 3px 0 0 var(--lab-ink);
+      }
+
+      .frame-body {
+        padding: 20px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 2px solid var(--lab-ink);
+        padding: 8px 14px;
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        box-shadow: 4px 4px 0 var(--lab-ink);
+        transition: transform 90ms ease, box-shadow 90ms ease;
+      }
+
+      .btn:hover:not(:disabled) {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--lab-ink);
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translate(4px, 4px);
+        box-shadow: 0 0 0 var(--lab-ink);
+      }
+
+      .btn-sm {
+        padding: 5px 10px;
+        font-size: 11px;
+        box-shadow: 2px 2px 0 var(--lab-ink);
+      }
+
+      .btn-sm:hover:not(:disabled) {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0 var(--lab-ink);
+      }
+
+      .btn-sm:active:not(:disabled) {
+        transform: translate(2px, 2px);
+        box-shadow: 0 0 0 var(--lab-ink);
+      }
+
+      .btn-primary {
+        background: var(--lab-orange);
+        color: var(--lab-ink);
+      }
+
+      .btn-secondary {
+        background: var(--lab-surface);
+        color: var(--lab-ink);
+      }
+
+      .btn-mint {
+        background: var(--lab-mint);
+        color: var(--lab-ink);
+      }
+
+      .btn-yellow {
+        background: var(--lab-yellow);
+        color: var(--lab-ink);
+      }
+
+      .btn-danger {
+        background: var(--lab-red);
+        color: #ffffff;
+      }
+
+      .btn-disabled {
+        background: #dcd8ce;
+        color: #666666;
+        box-shadow: none;
+        cursor: not-allowed;
+      }
+
+      /* Badges */
+      .badge {
+        display: inline-block;
+        border: 2px solid var(--lab-ink);
+        padding: 2px 8px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .badge-mint {
+        background: var(--lab-mint);
+        color: var(--lab-ink);
+      }
+
+      .badge-yellow {
+        background: var(--lab-yellow);
+        color: var(--lab-ink);
+      }
+
+      .badge-red {
+        background: var(--lab-red);
+        color: #ffffff;
+      }
+
+      .badge-cobalt {
+        background: var(--lab-cobalt);
+        color: #ffffff;
+      }
+
+      .badge-paper {
+        background: var(--lab-paper);
+        color: var(--lab-ink);
+      }
+
+      /* KPI Grid */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .kpi-card {
+        border: 2px solid var(--lab-ink);
+        background: var(--lab-surface);
+        box-shadow: 4px 4px 0 var(--lab-ink);
+        padding: 14px;
+      }
+
+      .kpi-card.accent-yellow {
+        background: var(--lab-yellow);
+      }
+
+      .kpi-card.accent-mint {
+        background: var(--lab-mint);
+      }
+
+      .kpi-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 6px;
+      }
+
+      .kpi-value {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      /* Filter Bar */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .input-box {
+        border: 2px solid var(--lab-ink);
+        background: var(--lab-surface);
+        padding: 9px 12px;
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--lab-ink);
+      }
+
+      .input-search {
+        flex: 1 1 280px;
+      }
+
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      /* Equipment Cards Grid */
+      .equip-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .equip-card {
+        border: 2px solid var(--lab-ink);
+        background: var(--lab-surface);
+        box-shadow: 4px 4px 0 var(--lab-ink);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .equip-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .equip-code {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--lab-cobalt);
+      }
+
+      .equip-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      .equip-desc {
+        font-size: 12px;
+        color: var(--lab-muted);
+        margin: 0;
+      }
+
+      .equip-stock-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 2px dashed var(--lab-ink);
+        padding-top: 10px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .stock-ratio {
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      /* Modal Canvas Simulation */
+      .modal-backdrop-sim {
+        background:
+          repeating-linear-gradient(
+            -45deg,
+            rgba(17, 17, 17, 0.08),
+            rgba(17, 17, 17, 0.08) 8px,
+            transparent 8px,
+            transparent 16px
+          ),
+          var(--lab-paper);
+        padding: 28px 20px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .brutal-modal {
+        width: 100%;
+        max-width: 560px;
+        border: 3px solid var(--lab-ink);
+        background: var(--lab-surface);
+        box-shadow: 8px 8px 0 var(--lab-ink);
+      }
+
+      .modal-header {
+        background: var(--lab-yellow);
+        border-bottom: 3px solid var(--lab-ink);
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .modal-close {
+        border: 2px solid var(--lab-ink);
+        background: var(--lab-surface);
+        width: 28px;
+        height: 28px;
+        font-family: var(--font-mono);
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-body {
+        padding: 18px;
+      }
+
+      .item-summary {
+        border: 2px solid var(--lab-ink);
+        background: var(--lab-soft);
+        padding: 12px;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .form-field {
+        margin-bottom: 14px;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+      }
+
+      .form-input {
+        width: 100%;
+        border: 2px solid var(--lab-ink);
+        background: var(--lab-surface);
+        padding: 9px 10px;
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .form-input-focus {
+        box-shadow: 3px 3px 0 var(--lab-cobalt);
+        background: #fffdf5;
+      }
+
+      .modal-footer {
+        border-top: 2px solid var(--lab-ink);
+        padding: 14px 18px;
+        background: var(--lab-soft);
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      /* Table */
+      .table-panel {
+        border: 3px solid var(--lab-ink);
+        background: var(--lab-surface);
+        box-shadow: 6px 6px 0 var(--lab-ink);
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 13px;
+      }
+
+      thead tr {
+        background: var(--lab-ink);
+        color: #ffffff;
+      }
+
+      th {
+        padding: 11px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 11px 12px;
+        border-bottom: 2px solid var(--lab-ink);
+        vertical-align: middle;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:nth-child(even) {
+        background: var(--lab-soft);
+      }
+
+      .action-cell {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .page-header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .page-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      /* Role Switcher Cards */
+      .role-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .role-card {
+        border: 2px solid var(--lab-ink);
+        background: var(--lab-surface);
+        padding: 12px;
+        box-shadow: 4px 4px 0 var(--lab-ink);
+      }
+
+      .role-card.selected {
+        background: var(--lab-mint);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .equip-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .kpi-grid,
+        .equip-grid,
+        .form-grid,
+        .role-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn,
+        .tool-btn {
+          transition: none;
+        }
+        .btn:hover:not(:disabled),
+        .btn:active:not(:disabled),
+        .tool-btn:hover,
+        .tool-btn:active {
+          transform: none;
+        }
+      }
+
+      @media print {
+        .toolbar {
+          display: none;
+        }
+        body {
+          background: #ffffff;
+        }
+        .screen-section {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="toolbar-brand">
+        <span class="toolbar-badge">TUGAS 11 // HI-FI WIREFRAME</span>
+        <h1>LabGear — Neo-Brutalist Industrial Lab UI</h1>
+      </div>
+      <div class="toolbar-actions">
+        <button class="tool-btn active" data-filter="all">Semua Layar (6)</button>
+        <button class="tool-btn" data-filter="hf-01">HF-01 Katalog</button>
+        <button class="tool-btn" data-filter="hf-02">HF-02 Pinjam</button>
+        <button class="tool-btn" data-filter="hf-03">HF-03 Transaksi</button>
+        <button class="tool-btn" data-filter="hf-04">HF-04 Kelola Alat</button>
+        <button class="tool-btn" data-filter="hf-05">HF-05 Pengguna</button>
+        <button class="tool-btn" data-filter="hf-06">HF-06 Role</button>
+        <button class="tool-btn print-btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Design System Token Reference -->
+      <section class="spec-strip">
+        <div>
+          <p class="spec-title">Design System Tokens — LabGear High-Level Fidelity</p>
+          <div class="swatches">
+            <span class="swatch"><span class="swatch-box" style="background: #f4f1ea"></span>#F4F1EA Paper</span>
+            <span class="swatch"><span class="swatch-box" style="background: #ffffff"></span>#FFFFFF Surface</span>
+            <span class="swatch"><span class="swatch-box" style="background: #111111"></span>#111111 Ink</span>
+            <span class="swatch"><span class="swatch-box" style="background: #ff5500"></span>#FF5500 CTA</span>
+            <span class="swatch"><span class="swatch-box" style="background: #ffe600"></span>#FFE600 Active</span>
+            <span class="swatch"><span class="swatch-box" style="background: #b8ff65"></span>#B8FF65 Mint</span>
+            <span class="swatch"><span class="swatch-box" style="background: #ff2e00"></span>#FF2E00 Danger</span>
+            <span class="swatch"><span class="swatch-box" style="background: #0047ff"></span>#0047FF Cobalt</span>
+          </div>
+        </div>
+        <div class="mono" style="font-size: 12px; font-weight: 700">
+          FONTS: Space Grotesk + JetBrains Mono | RADIUS: 0px | SHADOW: 4px/6px/8px #111111
+        </div>
+      </section>
+
+      <!-- HF-01: Dashboard & Katalog Alat -->
+      <section class="screen-section" data-screen="hf-01">
+        <div class="screen-meta">
+          <div>
+            <span class="screen-tag">HF-01</span>
+            <h2 class="screen-heading">Dashboard &amp; Katalog Alat</h2>
+          </div>
+          <span class="screen-note">Route: / | Role: Asisten Lab / Mahasiswa</span>
+        </div>
+
+        <div class="wire-frame">
+          <div class="masthead">
+            <div class="brand-lockup">
+              <span class="brand-mark">LABGEAR</span>
+              <span class="brand-sub">// INVENTARIS LAB IOT &amp; PRAKTIKUM</span>
+            </div>
+            <div class="user-pill">
+              <span class="live-dot"></span>
+              <span>Ryan Maulana</span>
+              <span class="badge badge-yellow">Asisten Lab</span>
+              <span class="mono" style="font-size: 11px; color: var(--lab-cobalt)">103012430029</span>
+            </div>
+          </div>
+
+          <div class="tab-strip">
+            <div class="tab-item active">Katalog Alat</div>
+            <div class="tab-item">Transaksi Peminjaman</div>
+            <div class="tab-item">Kelola Alat</div>
+            <div class="tab-item">Kelola Pengguna</div>
+          </div>
+
+          <div class="frame-body">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Total Jenis Alat</div>
+                <div class="kpi-value">12</div>
+              </div>
+              <div class="kpi-card accent-mint">
+                <div class="kpi-label">Unit Tersedia</div>
+                <div class="kpi-value">48</div>
+              </div>
+              <div class="kpi-card accent-yellow">
+                <div class="kpi-label">Sedang Dipinjam</div>
+                <div class="kpi-value">09</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Pengguna Terdaftar</div>
+                <div class="kpi-value">24</div>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="input-box input-search">Cari nama alat, kode seri (EQ-ESP32), atau spesifikasi...</div>
+              <div class="pill-group">
+                <span class="btn btn-sm btn-yellow">Semua</span>
+                <span class="btn btn-sm btn-secondary">Mikrokontroler</span>
+                <span class="btn btn-sm btn-secondary">Sensor</span>
+                <span class="btn btn-sm btn-secondary">Alat Ukur</span>
+              </div>
+            </div>
+
+            <div class="equip-grid">
+              <article class="equip-card">
+                <div>
+                  <div class="equip-top">
+                    <span class="equip-code">EQ-ESP32</span>
+                    <span class="badge badge-mint">Tersedia</span>
+                  </div>
+                  <h3 class="equip-title" style="margin-top: 8px">ESP32 DevKit V1</h3>
+                  <p class="equip-desc">Mikrokontroler WiFi + Bluetooth dual-core untuk praktikum IoT dasar.</p>
+                </div>
+                <div>
+                  <div class="equip-stock-row">
+                    <span>STOK TERSEDIA</span>
+                    <span class="stock-ratio">12 / 15</span>
+                  </div>
+                  <button class="btn btn-primary" style="width: 100%; margin-top: 10px">Pinjam Alat</button>
+                </div>
+              </article>
+
+              <article class="equip-card">
+                <div>
+                  <div class="equip-top">
+                    <span class="equip-code">EQ-RPI4</span>
+                    <span class="badge badge-mint">Tersedia</span>
+                  </div>
+                  <h3 class="equip-title" style="margin-top: 8px">Raspberry Pi 4B 4GB</h3>
+                  <p class="equip-desc">Single-board computer untuk edge gateway &amp; server praktikum cloud.</p>
+                </div>
+                <div>
+                  <div class="equip-stock-row">
+                    <span>STOK TERSEDIA</span>
+                    <span class="stock-ratio">04 / 06</span>
+                  </div>
+                  <button class="btn btn-primary" style="width: 100%; margin-top: 10px">Pinjam Alat</button>
+                </div>
+              </article>
+
+              <article class="equip-card">
+                <div>
+                  <div class="equip-top">
+                    <span class="equip-code">EQ-ULTRA</span>
+                    <span class="badge badge-red">Habis</span>
+                  </div>
+                  <h3 class="equip-title" style="margin-top: 8px">Sensor Ultrasonik HC-SR04</h3>
+                  <p class="equip-desc">Modul pengukur jarak berbasis gelombang ultrasonik 2cm–400cm.</p>
+                </div>
+                <div>
+                  <div class="equip-stock-row">
+                    <span>STOK TERSEDIA</span>
+                    <span class="stock-ratio" style="color: var(--lab-red)">00 / 10</span>
+                  </div>
+                  <button class="btn btn-disabled" disabled style="width: 100%; margin-top: 10px">Stok Habis</button>
+                </div>
+              </article>
+
+              <article class="equip-card">
+                <div>
+                  <div class="equip-top">
+                    <span class="equip-code">EQ-MULTI</span>
+                    <span class="badge badge-mint">Tersedia</span>
+                  </div>
+                  <h3 class="equip-title" style="margin-top: 8px">Digital Multimeter</h3>
+                  <p class="equip-desc">Alat ukur tegangan AC/DC, arus, dan resistansi rangkaian lab.</p>
+                </div>
+                <div>
+                  <div class="equip-stock-row">
+                    <span>STOK TERSEDIA</span>
+                    <span class="stock-ratio">07 / 08</span>
+                  </div>
+                  <button class="btn btn-primary" style="width: 100%; margin-top: 10px">Pinjam Alat</button>
+                </div>
+              </article>
+
+              <article class="equip-card">
+                <div>
+                  <div class="equip-top">
+                    <span class="equip-code">EQ-ARD</span>
+                    <span class="badge badge-mint">Tersedia</span>
+                  </div>
+                  <h3 class="equip-title" style="margin-top: 8px">Arduino Uno R3</h3>
+                  <p class="equip-desc">Board ATmega328P lengkap dengan kabel USB Type-B untuk modul dasar.</p>
+                </div>
+                <div>
+                  <div class="equip-stock-row">
+                    <span>STOK TERSEDIA</span>
+                    <span class="stock-ratio">18 / 20</span>
+                  </div>
+                  <button class="btn btn-primary" style="width: 100%; margin-top: 10px">Pinjam Alat</button>
+                </div>
+              </article>
+
+              <article class="equip-card">
+                <div>
+                  <div class="equip-top">
+                    <span class="equip-code">EQ-SERVO</span>
+                    <span class="badge badge-mint">Tersedia</span>
+                  </div>
+                  <h3 class="equip-title" style="margin-top: 8px">Micro Servo SG90</h3>
+                  <p class="equip-desc">Aktuator sudut 180 derajat untuk proyek otomasi dan robotika IoT.</p>
+                </div>
+                <div>
+                  <div class="equip-stock-row">
+                    <span>STOK TERSEDIA</span>
+                    <span class="stock-ratio">07 / 10</span>
+                  </div>
+                  <button class="btn btn-primary" style="width: 100%; margin-top: 10px">Pinjam Alat</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HF-02: Modal Ajukan Peminjaman -->
+      <section class="screen-section" data-screen="hf-02">
+        <div class="screen-meta">
+          <div>
+            <span class="screen-tag">HF-02</span>
+            <h2 class="screen-heading">Modal Ajukan Peminjaman (BorrowModal)</h2>
+          </div>
+          <span class="screen-note">POST /api/loans — Auto Deduct available_stock</span>
+        </div>
+
+        <div class="wire-frame">
+          <div class="modal-backdrop-sim">
+            <div class="brutal-modal">
+              <div class="modal-header">
+                <h3 class="modal-title">Ajukan Peminjaman Alat</h3>
+                <span class="modal-close">X</span>
+              </div>
+              <div class="modal-body">
+                <div class="item-summary">
+                  <div>
+                    <div class="mono" style="font-size: 11px; color: var(--lab-cobalt); font-weight: 800">EQ-ESP32</div>
+                    <div style="font-size: 15px; font-weight: 700">ESP32 DevKit V1</div>
+                  </div>
+                  <span class="badge badge-mint">Tersedia: 12 Unit</span>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label">Peminjam (NIM)</label>
+                    <div class="form-input mono">103012430029 — Ryan M.</div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Jumlah Unit</label>
+                    <div class="form-input form-input-focus mono">2</div>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label">Rencana Tanggal Kembali</label>
+                  <div class="form-input mono">2026-12-05</div>
+                </div>
+
+                <div class="form-field" style="margin-bottom: 0">
+                  <label class="form-label">Keperluan Praktikum / Catatan</label>
+                  <div class="form-input" style="min-height: 64px">
+                    Praktikum Komputasi Awan &amp; IoT Modul 4 — Monitoring Suhu MQTT
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary">Batal</button>
+                <button class="btn btn-primary">Ajukan Peminjaman</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HF-03: Transaksi Peminjaman & Pengembalian -->
+      <section class="screen-section" data-screen="hf-03">
+        <div class="screen-meta">
+          <div>
+            <span class="screen-tag">HF-03</span>
+            <h2 class="screen-heading">Transaksi Peminjaman &amp; Pengembalian (LoansPage)</h2>
+          </div>
+          <span class="screen-note">GET/PATCH/DELETE /api/loans — Return Memulihkan Stok</span>
+        </div>
+
+        <div class="wire-frame">
+          <div class="masthead">
+            <div class="brand-lockup">
+              <span class="brand-mark">LABGEAR</span>
+              <span class="brand-sub">// TRANSAKSI PEMINJAMAN</span>
+            </div>
+            <div class="pill-group">
+              <span class="btn btn-sm btn-yellow">Semua (3)</span>
+              <span class="btn btn-sm btn-secondary">Dipinjam (2)</span>
+              <span class="btn btn-sm btn-secondary">Dikembalikan (1)</span>
+            </div>
+          </div>
+
+          <div class="frame-body">
+            <div class="table-panel">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode Pinjam</th>
+                    <th>Peminjam (NIM)</th>
+                    <th>Alat</th>
+                    <th>Qty</th>
+                    <th>Tgl Kembali</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono" style="color: var(--lab-cobalt); font-weight: 800">LN-2026-001</td>
+                    <td>
+                      <div style="font-weight: 700">Ryan Maulana</div>
+                      <div class="mono" style="font-size: 11px">103012430029</div>
+                    </td>
+                    <td>
+                      <div style="font-weight: 700">ESP32 DevKit V1</div>
+                      <div class="mono" style="font-size: 11px">EQ-ESP32</div>
+                    </td>
+                    <td class="mono" style="font-weight: 800">2</td>
+                    <td class="mono">2026-12-05</td>
+                    <td><span class="badge badge-yellow">Dipinjam</span></td>
+                    <td>
+                      <div class="action-cell">
+                        <button class="btn btn-sm btn-mint">Kembalikan</button>
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono" style="color: var(--lab-cobalt); font-weight: 800">LN-2026-002</td>
+                    <td>
+                      <div style="font-weight: 700">Rionaldo Triandaka</div>
+                      <div class="mono" style="font-size: 11px">103012430001</div>
+                    </td>
+                    <td>
+                      <div style="font-weight: 700">Raspberry Pi 4B 4GB</div>
+                      <div class="mono" style="font-size: 11px">EQ-RPI4</div>
+                    </td>
+                    <td class="mono" style="font-weight: 800">1</td>
+                    <td class="mono">2026-12-03</td>
+                    <td><span class="badge badge-yellow">Dipinjam</span></td>
+                    <td>
+                      <div class="action-cell">
+                        <button class="btn btn-sm btn-mint">Kembalikan</button>
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono" style="color: var(--lab-cobalt); font-weight: 800">LN-2026-003</td>
+                    <td>
+                      <div style="font-weight: 700">Nurul Mukrima Amir</div>
+                      <div class="mono" style="font-size: 11px">103012400047</div>
+                    </td>
+                    <td>
+                      <div style="font-weight: 700">Digital Multimeter</div>
+                      <div class="mono" style="font-size: 11px">EQ-MULTI</div>
+                    </td>
+                    <td class="mono" style="font-weight: 800">1</td>
+                    <td class="mono">2026-11-25</td>
+                    <td><span class="badge badge-mint">Dikembalikan</span></td>
+                    <td>
+                      <div class="action-cell">
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HF-04: Kelola Inventaris Alat -->
+      <section class="screen-section" data-screen="hf-04">
+        <div class="screen-meta">
+          <div>
+            <span class="screen-tag">HF-04</span>
+            <h2 class="screen-heading">Kelola Inventaris Alat (EquipmentsAdminPage)</h2>
+          </div>
+          <span class="screen-note">Role: Asisten Lab | CRUD /api/equipments</span>
+        </div>
+
+        <div class="wire-frame">
+          <div class="frame-body">
+            <div class="page-header-row">
+              <div>
+                <h3 class="page-title">Manajemen Inventaris Alat</h3>
+                <div class="mono" style="font-size: 12px; color: var(--lab-muted)">
+                  Tambah, perbarui stok total, atau hapus perangkat keras lab
+                </div>
+              </div>
+              <button class="btn btn-primary">+ Tambah Alat</button>
+            </div>
+
+            <div class="table-panel">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Nama Alat</th>
+                    <th>Kategori</th>
+                    <th>Stok (Tersedia / Total)</th>
+                    <th>Kondisi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono" style="color: var(--lab-cobalt); font-weight: 800">EQ-ESP32</td>
+                    <td style="font-weight: 700">ESP32 DevKit V1</td>
+                    <td><span class="badge badge-paper">Mikrokontroler</span></td>
+                    <td class="mono" style="font-weight: 800">12 / 15</td>
+                    <td><span class="badge badge-mint">Baik</span></td>
+                    <td>
+                      <div class="action-cell">
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono" style="color: var(--lab-cobalt); font-weight: 800">EQ-RPI4</td>
+                    <td style="font-weight: 700">Raspberry Pi 4B 4GB</td>
+                    <td><span class="badge badge-paper">Single Board</span></td>
+                    <td class="mono" style="font-weight: 800">04 / 06</td>
+                    <td><span class="badge badge-mint">Baik</span></td>
+                    <td>
+                      <div class="action-cell">
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono" style="color: var(--lab-cobalt); font-weight: 800">EQ-ULTRA</td>
+                    <td style="font-weight: 700">Sensor Ultrasonik HC-SR04</td>
+                    <td><span class="badge badge-paper">Sensor</span></td>
+                    <td class="mono" style="font-weight: 800; color: var(--lab-red)">00 / 10</td>
+                    <td><span class="badge badge-red">Stok Kosong</span></td>
+                    <td>
+                      <div class="action-cell">
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HF-05: Kelola Pengguna & Register -->
+      <section class="screen-section" data-screen="hf-05">
+        <div class="screen-meta">
+          <div>
+            <span class="screen-tag">HF-05</span>
+            <h2 class="screen-heading">Kelola Pengguna &amp; Register (UsersAdminPage)</h2>
+          </div>
+          <span class="screen-note">CRUD /api/users — Kelompok 2 IF-48-06</span>
+        </div>
+
+        <div class="wire-frame">
+          <div class="frame-body">
+            <div class="page-header-row">
+              <div>
+                <h3 class="page-title">Daftar Pengguna Lab</h3>
+                <div class="mono" style="font-size: 12px; color: var(--lab-muted)">
+                  Mahasiswa &amp; Asisten Lab yang berhak meminjam perangkat
+                </div>
+              </div>
+              <button class="btn btn-primary">+ Tambah Pengguna</button>
+            </div>
+
+            <div class="table-panel">
+              <table>
+                <thead>
+                  <tr>
+                    <th>NIM / NIP</th>
+                    <th>Nama Lengkap</th>
+                    <th>Program Studi / Kelas</th>
+                    <th>Role</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono" style="color: var(--lab-cobalt); font-weight: 800">103012430029</td>
+                    <td style="font-weight: 700">Ryan Maulana Bagus Putra</td>
+                    <td>S1 Informatika // IF-48-06</td>
+                    <td><span class="badge badge-yellow">Asisten Lab</span></td>
+                    <td>
+                      <div class="action-cell">
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono" style="color: var(--lab-cobalt); font-weight: 800">103012430001</td>
+                    <td style="font-weight: 700">Rionaldo Triandaka</td>
+                    <td>S1 Informatika // IF-48-06</td>
+                    <td><span class="badge badge-mint">Mahasiswa</span></td>
+                    <td>
+                      <div class="action-cell">
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono" style="color: var(--lab-cobalt); font-weight: 800">103012400047</td>
+                    <td style="font-weight: 700">Nurul Mukrima Amir</td>
+                    <td>S1 Informatika // IF-48-06</td>
+                    <td><span class="badge badge-mint">Mahasiswa</span></td>
+                    <td>
+                      <div class="action-cell">
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono" style="color: var(--lab-cobalt); font-weight: 800">103012400315</td>
+                    <td style="font-weight: 700">Diwan Rizan Janadifa</td>
+                    <td>S1 Informatika // IF-48-06</td>
+                    <td><span class="badge badge-mint">Mahasiswa</span></td>
+                    <td>
+                      <div class="action-cell">
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HF-06: Role Switcher / Quick Login -->
+      <section class="screen-section" data-screen="hf-06">
+        <div class="screen-meta">
+          <div>
+            <span class="screen-tag">HF-06</span>
+            <h2 class="screen-heading">Role Switcher / Quick Login (RoleSwitcherModal)</h2>
+          </div>
+          <span class="screen-note">Auth Ringan Tanpa Password — Switch Role &amp; Akun</span>
+        </div>
+
+        <div class="wire-frame">
+          <div class="modal-backdrop-sim">
+            <div class="brutal-modal">
+              <div class="modal-header">
+                <h3 class="modal-title">Ganti Peran / Quick Login</h3>
+                <span class="modal-close">X</span>
+              </div>
+              <div class="modal-body">
+                <div class="role-grid">
+                  <div class="role-card selected">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px">
+                      <span class="badge badge-yellow">Asisten Lab</span>
+                      <span class="mono" style="font-size: 11px; font-weight: 800">AKTIF</span>
+                    </div>
+                    <div style="font-weight: 700; font-size: 14px">Ryan Maulana Bagus Putra</div>
+                    <div class="mono" style="font-size: 11px; color: var(--lab-cobalt)">103012430029</div>
+                  </div>
+                  <div class="role-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px">
+                      <span class="badge badge-mint">Mahasiswa</span>
+                      <span class="mono" style="font-size: 11px; color: var(--lab-muted)">PILIH</span>
+                    </div>
+                    <div style="font-weight: 700; font-size: 14px">Rionaldo Triandaka</div>
+                    <div class="mono" style="font-size: 11px; color: var(--lab-cobalt)">103012430001</div>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label">Atau Masuk Cepat dengan NIM / NIP</label>
+                  <div style="display: flex; gap: 8px">
+                    <div class="form-input form-input-focus mono" style="flex: 1">103012400315</div>
+                    <button class="btn btn-primary">Masuk</button>
+                  </div>
+                </div>
+
+                <div
+                  style="
+                    border-top: 2px dashed var(--lab-ink);
+                    padding-top: 12px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    gap: 8px;
+                  "
+                >
+                  <span style="font-size: 12px; font-weight: 600">Belum terdaftar di sistem laboratorium?</span>
+                  <button class="btn btn-sm btn-secondary">+ Register Akun Baru</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const filterButtons = document.querySelectorAll(".tool-btn[data-filter]");
+      const sections = document.querySelectorAll(".screen-section[data-screen]");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-filter");
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          sections.forEach((sec) => {
+            if (target === "all" || sec.getAttribute("data-screen") === target) {
+              sec.classList.remove("hidden");
+            } else {
+              sec.classList.add("hidden");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

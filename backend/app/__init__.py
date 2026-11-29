@@ -1,0 +1,1 @@
+"""LabGear FastAPI application package."""
